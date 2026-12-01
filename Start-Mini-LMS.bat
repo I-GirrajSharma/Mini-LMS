@@ -15,6 +15,15 @@ if errorlevel 1 (
   exit /b 1
 )
 
+if not defined JWT_SECRET (
+  for /f "delims=" %%S in ('node -e "process.stdout.write(require('crypto').randomBytes(32).toString('base64'))"') do set "JWT_SECRET=%%S"
+  if not defined JWT_SECRET (
+    echo Failed to generate a JWT secret.
+    pause
+    exit /b 1
+  )
+)
+
 if not exist "%BACKEND%\node_modules" (
   echo Installing backend dependencies...
   pushd "%BACKEND%"

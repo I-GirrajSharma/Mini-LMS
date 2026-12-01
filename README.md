@@ -23,6 +23,7 @@ After extracting the ZIP, double-click `Create-Mini-LMS-Shortcut.bat`. It create
 ```powershell
 cd Backend
 npm install
+$env:JWT_SECRET = node -e "process.stdout.write(require('crypto').randomBytes(32).toString('base64'))"
 npm start
 ```
 
@@ -35,6 +36,8 @@ npm run dev
 ```
 
 Open http://localhost:5173.
+
+The backend requires `JWT_SECRET`. The command above generates a random key for local development. Set a stable, securely generated value in the environment for deployments so sessions remain valid across restarts. The one-click launcher generates a temporary key automatically when `JWT_SECRET` is not already set.
 
 Demo login: roll number `23CS001`, password `password123`.
 
