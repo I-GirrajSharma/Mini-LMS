@@ -1,0 +1,5 @@
+Backend/node_modules/
+Backend/mini-lms.sqlite
+Frontend/node_modules/
+Frontend/dist/
+.env
